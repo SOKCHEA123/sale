@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ហាងអនឡាញរបស់ខ្ញុំ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* រចនាបទទូទៅ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Battambang', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ក្លាហាន និងម៉ឺនុយ */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* រូបតំណាងត្រឡាច */
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            color: #3498db;
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* ប្រអប់ស្វែងរក */
+        .search-container {
+            position: relative;
+            margin-right: 1rem;
+        }
+
+        .search-box {
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            width: 250px;
+            transition: all 0.3s ease;
+            font-family: 'Battambang', 'Arial', sans-serif;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #3498db;
+            width: 300px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+
+        /* ផ្នែកពិសេស */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* ប៊ូតុង */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.6);
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(45deg, #2980b9, #3498db);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.6);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.6);
+        }
+
+        /* ផ្នែកមាតិកា */
+        .section {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 50px 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            border-radius: 2px;
+        }
+
+        /* កាតសេវាកម្ម */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .feature-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        /* ទំព័រទំនិញ */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* ត្រឡាច */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1001;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .cart-item-price {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        /* ទំព័រវិក័យប័ត្រ */
+        .invoice-section {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 3rem;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 1rem;
+        }
+
+        .invoice-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .invoice-table th,
+        .invoice-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .invoice-table th {
+            background: #3498db;
+            color: white;
+        }
+
+        .invoice-total {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .invoice-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* អក្សររត់ជុំវិញ */
+        .floating-text {
+            position: absolute;
+            font-size: 8rem;
+            font-weight: bold;
+            color: rgba(255,255,255,0.1);
+            z-index: 1;
+            animation: rotate 20s linear infinite;
+            pointer-events: none;
+        }
+
+        .text-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .text-2 { top: 20%; right: 10%; animation-delay: -5s; }
+        .text-3 { bottom: 30%; left: 15%; animation-delay: -10s; }
+        .text-4 { bottom: 20%; right: 5%; animation-delay: -15s; }
+
+        /* ជើងទំព័រ */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 100px;
+        }
+
+        /* ចលនា */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes move {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(100px); }
+        }
+
+        /* ទំហំអេក្រង់ */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-box {
+                width: 200px;
+            }
+
+            .search-box:focus {
+                width: 250px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .invoice-details {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .floating-text {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ក្លាហាន -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">🛒 ហាងអនឡាញ</div>
+            <ul class="nav-links">
+                <li><a href="#home">ទំព័រដើម</a></li>
+                <li><a href="#products">ទំនិញ</a></li>
+                <li><a href="#services">សេវាកម្ម</a></li>
+                <li><a href="#invoice">វិក័យប័ត្រ</a></li>
+                <li><a href="#contact">ទំនាក់ទំនង</a></li>
+                <li>
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-box" placeholder="ស្វែងរកទំនិញ..." id="searchInput">
+                    </div>
+                </li>
+                <li>
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ត្រឡាច -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>ត្រឡាចទំនិញ</h3>
+            <button class="btn" onclick="closeCart()" style="padding: 5px 10px; font-size: 0.8rem;">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- ទំនិញនឹងបង្ហាញនៅទីនេះ -->
+        </div>
+        <div class="cart-total" id="cartTotal">
+            សរុប: $0.00
+        </div>
+        <div style="text-align: center;">
+            <button class="btn btn-success" onclick="checkout()" style="width: 100%; margin-bottom: 1rem;">បញ្ជាទិញ</button>
+            <button class="btn btn-secondary" onclick="clearCart()" style="width: 100%;">លុបត្រឡាច</button>
+        </div>
+    </div>
+
+    <!-- ផ្នែកពិសេស -->
+    <section class="hero" id="home">
+        <!-- អក្សររត់ជុំវិញ -->
+        <div class="floating-text text-1">ខ្មែរ</div>
+        <div class="floating-text text-2">ស្រស់ស្អាត</div>
+        <div class="floating-text text-3">ទាន់សម័យ</div>
+        <div class="floating-text text-4">ហាងអនឡាញ</div>
+        
+        <div class="hero-content">
+            <h1>សូមស្វាគមន៍</h1>
+            <p>ហាងអនឡាញដែលមានទំនិញគុណភាពខ្ពស់ និងតម្លៃសមរម្យ</p>
+            <a href="#products" class="btn">ទិញឥឡូវនេះ</a>
+        </div>
+    </section>
+
+    <!-- ផ្នែកទំនិញ -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>ទំនិញពេញនិយម</h2>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- ទំនិញនឹងបង្ហាញតាម JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ផ្នែកសេវាកម្ម -->
+    <section class="section" id="services" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">សេវាកម្មរបស់យើង</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>ការដឹកជញ្ជូនដោយឥតគិតថ្លៃ</h3>
+                    <p>យើងផ្តល់នូវសេវាដឹកជញ្ជូនដោយឥតគិតថ្លៃសម្រាប់ការបញ្ជាទិញលើសពី $50</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>ការធានារ៉ាប់រង</h3>
+                    <p>ទំនិញទាំងអស់មានការធានារ៉ាប់រង 1 ឆ្នាំពីក្រុមហ៊ុនផលិត</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>ការទូទាត់ងាយស្រួល</h3>
+                    <p>ទូទាត់តាមរយៈ ABA, ACLEDA, និងកាតឥណទាន</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ផ្នែកវិក័យប័ត្រ -->
+    <section class="section" id="invoice">
+        <div class="container">
+            <div class="section-title">
+                <h2>វិក័យប័ត្រគំរូ</h2>
+            </div>
+            <div class="invoice-section">
+                <div class="invoice-header">
+                    <h2>វិក័យប័ត្រ</h2>
+                    <p>INV-2024-001 | កាលបរិច្ឆេទ: ២០ ខែមករា ២០២៤</p>
+                </div>
+                
+                <div class="invoice-details">
+                    <div>
+                        <h3>ព័ត៌មានអតិថិជន</h3>
+                        <p><strong>ឈ្មោះ:</strong> ស៊ុន ស៊ីណាត</p>
+                        <p><strong>អ៊ីមែល:</strong> sinath@example.com</p>
+                        <p><strong>ទូរស័ព្ទ:</strong> 012 345 678</p>
+                        <p><strong>អាសយដ្ឋាន:</strong> ភ្នំពេញ, កម្ពុជា</p>
+                    </div>
+                    <div>
+                        <h3>ព័ត៌មានហាង</h3>
+                        <p><strong>ឈ្មោះហាង:</strong> ហាងអនឡាញខ្មែរ</p>
+                        <p><strong>អ៊ីមែល:</strong> info@khmeronline.com</p>
+                        <p><strong>ទូរស័ព្ទ:</strong> 023 456 789</p>
+                        <p><strong>អាសយដ្ឋាន:</strong> ផ្លូវម៉ៅសេទុង, ភ្នំពេញ</p>
+                    </div>
+                </div>
+
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>ល.រ</th>
+                            <th>បរិយាយ</th>
+                            <th>ចំនួន</th>
+                            <th>តម្លៃ</th>
+                            <th>សរុប</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>iPhone 14 Pro</td>
+                            <td>1</td>
+                            <td>$999</td>
+                            <td>$999</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>AirPods Pro</td>
+                            <td>1</td>
+                            <td>$249</td>
+                            <td>$249</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>ការដឹកជញ្ជូន</td>
+                            <td>1</td>
+                            <td>$10</td>
+                            <td>$10</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td colspan="4" style="text-align: right; font-weight: bold;">សរុប:</td>
+                            <td style="font-weight: bold; color: #e74c3c;">$1,258</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="invoice-actions">
+                    <button class="btn btn-secondary">បោះពុម្ពវិក័យប័ត្រ</button>
+                    <button class="btn">ទាញយក PDF</button>
+                    <button class="btn btn-success">បញ្ជាទិញថ្មី</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ផ្នែកទំនាក់ទំនង -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>ទំនាក់ទំនង</h2>
+            </div>
+            <div style="text-align: center;">
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">ត្រៀមខ្លួនចាប់ផ្ដើមគម្រោងរបស់អ្នកហើយឬនៅ? ទាក់ទងមកយើងឥឡូវនេះ!</p>
+                <p>📧 អ៊ីមែល: info@khmeronline.com</p>
+                <p>📞 ទូរស័ព្ទ: 023 456 789</p>
+                <p>🏢 អាសយដ្ឋាន: ភ្នំពេញ, កម្ពុជា</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ជើងទំព័រ -->
+    <footer>
+        <div class="container">
+            <p>&copy; ២០២៤ ហាងអនឡាញរបស់ខ្ញុំ. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+        </div>
+    </footer>
+
+    <script>
+        // ទិន្នន័យទំនិញ
+        const products = [
+            {
+                id: 1,
+                name: "សមាជីព iPhone 14 Pro",
+                price: 999,
+                image: "📱",
+                description: "សមាជីពដ៏ទំនើបជាមួយកាមេរ៉ា Pro និងការធ្វើដំណើរយូរ",
+                category: "phone"
+            },
+            {
+                id: 2,
+                name: "MacBook Pro 14\"",
+                price: 1999,
+                image: "💻",
+                description: "កុំព្យូទ័រយួរដៃសម្រាប់ការងារប្រកបដោយប្រសិទ្ធភាព",
+                category: "laptop"
+            },
+            {
+                id: 3,
+                name: "Apple Watch Series 9",
+                price: 399,
+                image: "⌚",
+                description: "នាឡិកាឆ្លាតវៃសម្រាប់សុខភាព និងការសំរាក",
+                category: "watch"
+            },
+            {
+                id: 4,
+                name: "AirPods Pro",
+                price: 249,
+                image: "🎧",
+                description: "ត្រចៀកកាសដែលមានសម្លេងពិត និងការលុបចោលសំលេងរំខាន",
+                category: "audio"
+            },
+            {
+                id: 5,
+                name: "iPad Air",
+                price: 599,
+                image: "📱",
+                description: "តាប្លេតដ៏មានអំណាចសម្រាប់ការងារ និងការកម្សាន្ត",
+                category: "tablet"
+            },
+            {
+                id: 6,
+                name: "Samsung Galaxy S24",
+                price: 799,
+                image: "📱",
+                description: "សមាជីព Android ដ៏ទំនើបជាមួយកាមេរ៉ាល្អ",
+                category: "phone"
+            }
+        ];
+
+        let cart = [];
+        let filteredProducts = [...products];
+
+        // បង្ហាញទំនិញ
+        function displayProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = '';
+
+            filteredProducts.forEach(product => {
+                const productCard = `
+                    <div class="product-card">
+                        <div class="product-image">${product.image}</div>
+                        <div class="product-content">
+                            <h3 class="product-title">${product.name}</h3>
+                            <div class="product-price">$${product.price}</div>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-actions">
+                                <button class="btn" onclick="addToCart(${product.id})" style="padding: 10px 20px; font-size: 0.9rem;">បញ្ជាទិញ</button>
+                                <button class="btn btn-secondary" onclick="addToCart(${product.id})" style="padding: 10px 20px; font-size: 0.9rem;">បន្ថែមក្នុងត្រឡាច</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productsGrid.innerHTML += productCard;
+            });
+        }
+
+        // បន្ថែមទំនិញក្នុងត្រឡាច
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+            showNotification(`បានបន្ថែម ${product.name} ក្នុងត្រឡាច!`);
+        }
+
+        // ធ្វើបច្ចុប្បន្នភាពត្រឡាច
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            // ធ្វើបច្ចុប្បន្នភាពចំនួនទំនិញ
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+
+            // ធ្វើបច្ចុប្បន្នភាពបញ្ជីទំនិញ
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <div class="cart-item-price">$${item.price} x ${item.quantity}</div>
+                        </div>
+                        <div>
+                            <button class="btn" onclick="removeFromCart(${item.id})" style="padding: 5px 10px; font-size: 0.8rem;">✕</button>
+                        </div>
+                    </div>
+                `;
+                cartItems.innerHTML += cartItem;
+            });
+
+            // ធ្វើបច្ចុប្បន្នភាពសរុប
+            cartTotal.textContent = `សរុប: $${total.toFixed(2)}`;
+        }
+
+        // លុបទំនិញពីត្រឡាច
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // បើកត្រឡាច
+        function openCart() {
+            document.getElementById('cartSidebar').classList.add('active');
+            document.getElementById('cartOverlay').classList.add('active');
+        }
+
+        // បិទត្រឡាច
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.remove('active');
+            document.getElementById('cartOverlay').classList.remove('active');
+        }
+
+        // លុបត្រឡាចទាំងអស់
+        function clearCart() {
+            cart = [];
+            updateCart();
+            showNotification('បានលុបត្រឡាចទាំងអស់!');
+        }
+
+        // ទិញទំនិញ
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('ត្រឡាចទទេ! សូមបន្ថែមទំនិញមុនពេលទិញ។');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            showNotification(`បានបញ្ជាទិញជោគជ័យ! សរុប: $${total.toFixed(2)}`);
+            cart = [];
+            updateCart();
+            closeCart();
+        }
+
+        // ស្វែងរកទំនិញ
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm)
+            );
+            displayProducts();
+        }
+
+        // បង្ហាញការជូនដំណឹង
+        function showNotification(message) {
+            // បង្កើតការជូនដំណឹង
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #2ecc71;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1002;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // លុបការជូនដំណឹងបន្ទាប់ពី 3 វិនាទី
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // កូដជាវាស្គ្រីបសម្រាប់ធ្វើអោយមានចលនារលោង
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // បន្ថែមចលនាពេលរអិល
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // បង្កើតអក្សររត់បន្ថែម
+        function createFloatingText() {
+            const texts = ['ខ្មែរ', 'ស្រស់ស្អាត', 'ទាន់សម័យ', 'ហាងអនឡាញ', 'ច្នៃប្រឌិត', 'ល្អឥតខ្ចោះ'];
+            const hero = document.querySelector('.hero');
+            
+            texts.forEach((text, index) => {
+                const floatingText = document.createElement('div');
+                floatingText.className = `floating-text text-${index + 1}`;
+                floatingText.textContent = text;
+                floatingText.style.animationDelay = `-${index * 3}s`;
+                hero.appendChild(floatingText);
+            });
+        }
+
+        // Event Listeners
+        document.getElementById('cartIcon').addEventListener('click', openCart);
+        document.getElementById('cartOverlay').addEventListener('click', closeCart);
+        document.getElementById('searchInput').addEventListener('input', searchProducts);
+
+        // ចាប់ផ្ដើម
+        displayProducts();
+        createFloatingText();
+
+        // បន្ថែម animation សម្រាប់ការជូនដំណឹង
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
